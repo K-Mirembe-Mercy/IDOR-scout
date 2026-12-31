@@ -3,12 +3,17 @@ CC = gcc
 CFLAGS = -std=c17 -Wall -Wextra -Werror -O2
 
 TARGET = response_analyzer
-SOURCE = response_analyzer.c
+
+SOURCES = response_analyzer.c \
+          endpoint_parser.c \
+          idor_detector.c \
+          response_fingerprint.c \
+          evidence_report.c
 
 all: $(TARGET)
 
-$(TARGET): $(SOURCE)
-	$(CC) $(CFLAGS) $(SOURCE) -o $(TARGET)
+$(TARGET): $(SOURCES)
+	$(CC) $(CFLAGS) $(SOURCES) -o $(TARGET)
 
 clean:
 	rm -f $(TARGET)
